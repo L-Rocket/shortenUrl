@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ShortenURL Console</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="orb orb-1" aria-hidden="true"></div>
+  <div class="orb orb-2" aria-hidden="true"></div>
+
+  <main class="app-shell">
+    <header class="hero">
+      <h1>ShortenURL Console</h1>
+      <p>Create a short URL and monitor all URL records in one place.</p>
+    </header>
+
+    <section class="panel config-panel">
+      <label for="apiBase">API Base URL</label>
+      <div class="inline-field">
+        <input id="apiBase" type="url" placeholder="http://localhost:8080" />
+        <button id="saveApiBase" type="button">Save</button>
+      </div>
+      <small class="hint">Used for all API calls in this page.</small>
+    </section>
+
+    <section class="panel form-panel">
+      <h2>Create Short URL</h2>
+      <form id="shortenForm">
+        <label for="longUrl">Long URL</label>
+        <div class="inline-field">
+          <input id="longUrl" name="longUrl" type="url" required placeholder="https://example.com/some/very/long/path" />
+          <button type="submit" id="submitBtn">Shorten</button>
+        </div>
+      </form>
+      <p id="formMessage" class="message" role="status" aria-live="polite"></p>
+
+      <article id="resultCard" class="result-card hidden" aria-live="polite">
+        <h3>Latest Result</h3>
+        <p id="resultLongUrl" class="mono"></p>
+        <div class="result-inline">
+          <a id="resultShortUrl" href="#" target="_blank" rel="noopener noreferrer"></a>
+          <button id="copyShortUrl" type="button">Copy</button>
+        </div>
+      </article>
+    </section>
+
+    <section class="panel table-panel">
+      <div class="table-header">
+        <h2>All URLs</h2>
+        <button id="refreshBtn" type="button">Refresh</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Code</th>
+              <th>Short URL</th>
+              <th>Long URL</th>
+              <th>Clicks</th>
+              <th>Created</th>
+            </tr>
+          </thead>
+          <tbody id="urlsTableBody">
+            <tr>
+              <td colspan="5" class="empty">No data loaded yet.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>

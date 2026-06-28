@@ -1,0 +1,144 @@
+openapi: 3.0.3
+info:
+  title: URL Shortener API
+  version: v1
+  description: |
+    API contract used by the frontend dashboard.
+    Current implementation is a mock API served by backend/cmd/mockapi/main.go with in-memory data.
+servers:
+  - url: http://localhost:8080
+    description: Local mock API server
+paths:
+  /api/v1/urls:
+    get:
+      summary: List all URL records
+      operationId: listUrls
+      responses:
+        '200':
+          description: URL records returned
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ListUrlsResponse'
+    post:
+      summary: Create short URL
+      operationId: createUrl
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateUrlRequest'
+      responses:
+        '201':
+          description: Short URL created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CreateUrlResponse'
+        '400':
+          description: Validation error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+  /{shortCode}:
+    get:
+      summary: Redirect by short code
+      operationId: redirectByCode
+      parameters:
+        - name: shortCode
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '302':
+          description: Redirect to long URL
+          headers:
+            Location:
+              description: Target long URL
+              schema:
+                type: string
+                format: uri
+        '307':
+          description: Temporary redirect to long URL
+          headers:
+            Location:
+              description: Target long URL
+              schema:
+                type: string
+                format: uri
+        '404':
+          description: Short code not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+components:
+  schemas:
+    UrlRecord:
+      type: object
+      required:
+        - id
+        - longUrl
+        - shortCode
+        - shortUrl
+        - clickCount
+        - createdAt
+      properties:
+        id:
+          type: string
+          example: 6f5e4d1c-7cb7-4ea0-8fd0-4f07ffef1769
+        longUrl:
+          type: string
+          format: uri
+          example: https://example.com/some/very/long/path
+        shortCode:
+          type: string
+          example: aB12xY
+        shortUrl:
+          type: string
+          format: uri
+          example: http://localhost:8080/aB12xY
+        clickCount:
+          type: integer
+          minimum: 0
+          example: 0
+        createdAt:
+          type: string
+          format: date-time
+          example: 2026-06-28T10:00:00Z
+    CreateUrlRequest:
+      type: object
+      required:
+        - longUrl
+      properties:
+        longUrl:
+          type: string
+          format: uri
+          example: https://example.com/some/very/long/path
+    CreateUrlResponse:
+      type: object
+      required:
+        - data
+      properties:
+        data:
+          $ref: '#/components/schemas/UrlRecord'
+    ListUrlsResponse:
+      type: object
+      required:
+        - data
+      properties:
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/UrlRecord'
+    ErrorResponse:
+      type: object
+      required:
+        - error
+      properties:
+        error:
+          type: string
+          example: invalid longUrl

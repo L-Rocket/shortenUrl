@@ -1,0 +1,19 @@
+# Binaries
+bin/
+*.exe
+*.out
+
+# Build artifacts
+build/
+dist/
+
+# Env files
+.env
+
+# Test and coverage
+coverage.out
+*.test
+
+# IDE/system
+.DS_Store
+.vscode/
